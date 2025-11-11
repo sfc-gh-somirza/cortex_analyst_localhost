@@ -1,0 +1,72 @@
+# Snowflake Configuration File
+# Copy this file to ~/.snowflake/config.toml and update with your credentials
+
+# Note: This app supports both [connection_name] and [connections.connection_name] formats
+# It also supports both uppercase and lowercase field names (DATABASE vs database)
+# The connection name is configured via the SNOWFLAKE_CONNECTION_NAME environment variable
+
+# Example connection (matches SNOWFLAKE_CONNECTION_NAME=default in .env)
+[connections.default]
+# Your Snowflake account identifier
+account = "your-account-identifier"
+
+# Your Snowflake username
+user = "your-username"
+
+# ============================================================================
+# Authentication Options (choose ONE of the following):
+# ============================================================================
+
+# OPTION 1: JWT Key Pair Authentication (Recommended for Cortex Analyst API)
+# Uncomment and set one of these (both work, use either):
+# authenticator = "SNOWFLAKE_JWT"
+# private_key_file = "/path/to/your/rsa_key.p8"
+# OR: private_key_path = "~/.ssh/snowflake_rsa_key.p8"
+
+# OPTION 2: Browser-based SSO/External Authentication
+# Uncomment the line below for browser-based login:
+# authenticator = "externalbrowser"
+
+# OPTION 3: Password Authentication
+# Uncomment the line below and provide your password:
+# password = "your-password"
+
+# OPTION 4: OAuth or other authenticators
+# authenticator = "oauth"
+# (and any additional OAuth-specific parameters)
+
+# ============================================================================
+
+# Connection settings (both uppercase and lowercase work)
+warehouse = "your-warehouse"
+role = "your-role"
+database = "your-database"
+schema = "your-schema"
+
+# You can use uppercase if preferred:
+# DATABASE = "YOUR_DATABASE"
+# SCHEMA = "YOUR_SCHEMA"
+
+# ============================================================================
+# Setup Instructions:
+# ============================================================================
+# 
+# 1. Generate a key pair (if you haven't already):
+#    
+#    openssl genrsa 2048 | openssl pkcs8 -topk8 -inform PEM -out ~/.ssh/snowflake_rsa_key.p8 -nocrypt
+#    openssl rsa -in ~/.ssh/snowflake_rsa_key.p8 -pubout -out ~/.ssh/snowflake_rsa_key.pub
+#
+# 2. Get the public key (remove header/footer and join lines):
+#    
+#    cat ~/.ssh/snowflake_rsa_key.pub | grep -v "PUBLIC KEY" | tr -d '\n'
+#
+# 3. Assign the public key to your Snowflake user:
+#    
+#    ALTER USER your_username SET RSA_PUBLIC_KEY='<your_public_key>';
+#
+# 4. Test the connection:
+#    
+#    python -c "from snowflake.connector import connect; connect(user='...', account='...', authenticator='SNOWFLAKE_JWT', private_key_file='~/.ssh/snowflake_rsa_key.p8')"
+#
+# ============================================================================
+
